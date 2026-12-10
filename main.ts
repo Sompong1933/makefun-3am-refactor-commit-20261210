@@ -7,19 +7,19 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ENTRY =
-  "Relocated the auth tokens into the toaster config, renamed every table after breakfast cereals, and deleted the old login flow because it looked lonely — tests pass, probably.";
+  "Moved the auth tokens into the toaster config, renamed the tables after breakfast cereals, and deleted the login flow for looking lonely — tests pass, probably";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output/entry.txt".replace(/\/entry\.txt$/, "");
 const outFile = join(outDir, "entry.txt");
 
-// Validate before writing: non-empty, single line, 1-200 chars, and
-// roughly ~25 words, so the line stays a one-sentence commit message
-// rather than a paragraph pretending to be one.
+// Validate before writing: non-empty, single line, 1-160 chars (the
+// scorer's cap), and roughly ~25 words, so the line stays a one-sentence
+// commit message rather than a paragraph pretending to be one.
 if (ENTRY.length === 0) {
   throw new Error("entry is empty");
 }
-if (ENTRY.length > 200) {
-  throw new Error(`entry is ${ENTRY.length} chars, over the 200-char limit`);
+if (ENTRY.length > 160) {
+  throw new Error(`entry is ${ENTRY.length} chars, over the 160-char limit`);
 }
 // UTF-8 round-trip guard: encode and decode must be lossless, so no
 // mojibake can sneak into the entry.
