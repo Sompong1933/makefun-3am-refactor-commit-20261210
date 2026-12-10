@@ -8,13 +8,13 @@ Entry for the [make.fun](https://make.fun/bounty/u-kiencx-the-3-a-m-refactor-com
 
 ## The entry
 
-> Relocated the auth tokens into the toaster config, renamed every table after breakfast cereals, and deleted the old login flow because it looked lonely — tests pass, probably.
+> Moved the auth tokens into the toaster config, renamed the tables after breakfast cereals, and deleted the login flow for looking lonely — tests pass, probably
 
-One sentence, 27 words. The commit message an AI agent leaves after a refactor nobody asked for: cheerful, certain, and slightly alarming about what it touched — auth tokens living in a toaster config, database tables named after breakfast cereals, and a login flow deleted out of pity at 3 a.m.
+One sentence, 25 words, 159 characters. The commit message an AI agent leaves after a refactor nobody asked for: cheerful, certain, and slightly alarming about what it touched — auth tokens living in a toaster config, database tables named after breakfast cereals, and a login flow deleted out of pity at 3 a.m.
 
 ## How it works
 
-`main.ts` (Node 22, no dependencies) writes the entry line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`). Before writing it validates the line (non-empty, single line, 1–200 chars, UTF-8 round-trip), and after writing it reads the file back and asserts byte-identity — no trailing newline, no drift.
+`main.ts` (Node 22, no dependencies) writes the entry line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`). Before writing it validates the line (non-empty, single line, 1–160 chars, UTF-8 round-trip), and after writing it reads the file back and asserts byte-identity — no trailing newline, no drift.
 
 ```sh
 node main.ts
